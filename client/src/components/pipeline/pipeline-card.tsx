@@ -34,7 +34,7 @@ export default function PipelineCard({ step, status, data, projectId }: Pipeline
         };
       default:
         return {
-          cardClass: "bg-medium-grey/50 border border-gray-600 opacity-60 cursor-not-allowed",
+          cardClass: "bg-medium-grey/50 border border-gray-600 opacity-80 cursor-pointer hover:opacity-100 transition-opacity",
           iconClass: "w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center",
           iconContent: "fas fa-lock text-gray-400 text-sm",
           statusClass: "text-xs font-semibold text-gray-400 uppercase tracking-wide",
@@ -46,9 +46,8 @@ export default function PipelineCard({ step, status, data, projectId }: Pipeline
   const styles = getStatusStyles();
 
   const handleClick = () => {
-    if (status !== "locked") {
-      window.location.href = `/step/${step.id}`;
-    }
+    // Allow clicking on any step to pre-fill data
+    window.location.href = `/step/${step.id}`;
   };
 
   return (
@@ -80,7 +79,9 @@ export default function PipelineCard({ step, status, data, projectId }: Pipeline
         {status === "active" && renderActiveProgress(step.id)}
         {status === "locked" && (
           <div className="text-xs text-gray-500">
-            Débloquée après validation de l'étape {step.id - 1}
+            Cliquez pour pré-remplir les données
+            <br />
+            <span className="text-gray-400">Débloquée après validation de l'étape {step.id - 1}</span>
           </div>
         )}
       </CardContent>

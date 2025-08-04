@@ -7,7 +7,7 @@ export default function Footer() {
             <div className="w-6 h-6 bg-copper rounded flex items-center justify-center">
               <i className="fas fa-building text-white text-xs"></i>
             </div>
-            <span className="text-copper font-semibold">InvestFlow</span>
+            <span className="text-copper font-semibold">Haxum</span>
             <span className="text-gray-400">© 2024</span>
           </div>
           <div className="flex items-center space-x-6 text-sm text-gray-400">

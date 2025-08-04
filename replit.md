@@ -1,8 +1,8 @@
-# InvestFlow - Real Estate Investment Pipeline Platform
+# Haxum - Real Estate Investment Pipeline Platform
 
 ## Overview
 
-InvestFlow is a comprehensive real estate investment management platform built as a full-stack application with a React frontend and Express.js backend. The application guides users through a structured investment pipeline with multiple steps including borrowing capacity analysis, project definition, and bank pre-approval processes. It features a modern dark-themed UI with copper accents, integrated authentication through Replit's OIDC system, file management capabilities, and comprehensive project tracking.
+Haxum is a comprehensive real estate investment management platform built as a full-stack application with a React frontend and Express.js backend. The application guides users through a structured investment pipeline with multiple steps including borrowing capacity analysis, project definition, and bank pre-approval processes. It features a modern dark-themed UI with copper accents, integrated authentication through Replit's OIDC system, file management capabilities, and comprehensive project tracking.
 
 ## User Preferences
 

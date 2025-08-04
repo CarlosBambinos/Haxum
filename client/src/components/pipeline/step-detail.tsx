@@ -81,6 +81,7 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
           <BorrowingCapacityForm
             data={formData}
             onChange={setFormData}
+            projectId={projectId}
           />
         );
       case 2:
@@ -180,11 +181,12 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
       <div className="flex flex-col sm:flex-row gap-4">
         <Button
           onClick={handleComplete}
-          disabled={updateStepMutation.isPending || step?.status === "completed"}
-          className="flex-1 bg-copper hover:bg-light-copper text-white"
+          disabled={updateStepMutation.isPending || step?.status === "completed" || step?.status === "locked"}
+          className="flex-1 bg-copper hover:bg-light-copper text-white disabled:opacity-50"
         >
           <i className="fas fa-check-circle mr-2"></i>
-          {step?.status === "completed" ? "Étape complétée" : "Valider l'étape"}
+          {step?.status === "completed" ? "Étape complétée" : 
+           step?.status === "locked" ? "Étape verrouillée" : "Valider l'étape"}
         </Button>
         <Button
           onClick={handleSave}

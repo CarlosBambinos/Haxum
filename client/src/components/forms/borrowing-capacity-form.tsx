@@ -4,13 +4,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import FileUpload from "@/components/ui/file-upload";
+import type { Document } from "@shared/schema";
 
 interface BorrowingCapacityFormProps {
   data: any;
   onChange: (data: any) => void;
+  projectId?: string;
 }
 
-export default function BorrowingCapacityForm({ data, onChange }: BorrowingCapacityFormProps) {
+export default function BorrowingCapacityForm({ data, onChange, projectId }: BorrowingCapacityFormProps) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [formData, setFormData] = useState({
     monthlyIncome: data.monthlyIncome || "",
     otherIncome: data.otherIncome || "",
@@ -43,9 +51,74 @@ export default function BorrowingCapacityForm({ data, onChange }: BorrowingCapac
   
   const totalBudget = borrowingCapacity + personalContribution;
 
+  // Fetch documents for this step
+  const { data: documents = [] } = useQuery({
+    queryKey: ["/api/projects", projectId, "documents"],
+    queryParams: { step: 1 },
+    enabled: !!projectId,
+    retry: false,
+  });
+
+  // Upload document mutation
+  const uploadDocumentMutation = useMutation({
+    mutationFn: async ({ files, category }: { files: File[]; category: string }) => {
+      const uploadPromises = files.map(async (file) => {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("stepNumber", "1");
+        formData.append("documentCategory", category);
+
+        const response = await fetch(`/api/projects/${projectId}/documents`, {
+          method: "POST",
+          body: formData,
+          credentials: "include",
+        });
+
+        if (!response.ok) {
+          throw new Error(`Upload failed: ${response.statusText}`);
+        }
+
+        return response.json();
+      });
+
+      return Promise.all(uploadPromises);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects", projectId, "documents"] });
+      toast({
+        title: "Documents uploadés",
+        description: "Vos documents ont été uploadés avec succès.",
+      });
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Erreur",
+        description: "Impossible d'uploader les documents.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const generatePDFReport = () => {
     // TODO: Implement PDF generation
     alert("Génération du rapport PDF en cours de développement...");
+  };
+
+  const handleFileUpload = (files: File[], category: string) => {
+    if (projectId) {
+      uploadDocumentMutation.mutate({ files, category });
+    }
   };
 
   return (
@@ -72,6 +145,23 @@ export default function BorrowingCapacityForm({ data, onChange }: BorrowingCapac
                 className="bg-dark-grey border-gray-600 text-white"
                 placeholder="3500"
               />
+              {projectId && (
+                <div className="mt-2">
+                  <FileUpload
+                    onUpload={(files) => handleFileUpload(files, "revenus_mensuels")}
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    maxSize={5 * 1024 * 1024}
+                    className="border-dashed border-copper/30"
+                  >
+                    <div className="text-center py-2">
+                      <i className="fas fa-upload text-copper text-sm mb-1"></i>
+                      <p className="text-xs text-gray-400">
+                        Justificatifs de revenus (fiches de paie)
+                      </p>
+                    </div>
+                  </FileUpload>
+                </div>
+              )}
             </div>
             <div>
               <Label htmlFor="otherIncome" className="text-gray-300">
@@ -110,6 +200,23 @@ export default function BorrowingCapacityForm({ data, onChange }: BorrowingCapac
                 className="bg-dark-grey border-gray-600 text-white"
                 placeholder="1200"
               />
+              {projectId && (
+                <div className="mt-2">
+                  <FileUpload
+                    onUpload={(files) => handleFileUpload(files, "charges_fixes")}
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    maxSize={5 * 1024 * 1024}
+                    className="border-dashed border-copper/30"
+                  >
+                    <div className="text-center py-2">
+                      <i className="fas fa-upload text-copper text-sm mb-1"></i>
+                      <p className="text-xs text-gray-400">
+                        Justificatifs de charges (quittances, factures)
+                      </p>
+                    </div>
+                  </FileUpload>
+                </div>
+              )}
             </div>
             <div>
               <Label htmlFor="currentLoans" className="text-gray-300">
@@ -149,6 +256,23 @@ export default function BorrowingCapacityForm({ data, onChange }: BorrowingCapac
               className="bg-dark-grey border-gray-600 text-white"
               placeholder="50000"
             />
+            {projectId && (
+              <div className="mt-2">
+                <FileUpload
+                  onUpload={(files) => handleFileUpload(files, "apport_personnel")}
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  maxSize={5 * 1024 * 1024}
+                  className="border-dashed border-copper/30"
+                >
+                  <div className="text-center py-2">
+                    <i className="fas fa-upload text-copper text-sm mb-1"></i>
+                    <p className="text-xs text-gray-400">
+                      Justificatifs d'apport (relevés, certificats)
+                    </p>
+                  </div>
+                </FileUpload>
+              </div>
+            )}
           </div>
           <div>
             <Label htmlFor="loanDuration" className="text-gray-300">

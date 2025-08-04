@@ -12,7 +12,7 @@ export default function Landing() {
               <div className="w-8 h-8 bg-copper rounded-lg flex items-center justify-center">
                 <i className="fas fa-building text-white text-sm"></i>
               </div>
-              <span className="text-xl font-semibold text-white">InvestFlow</span>
+              <span className="text-xl font-semibold text-white">Haxum</span>
             </div>
             <Button 
               onClick={() => window.location.href = "/api/login"}
@@ -128,7 +128,7 @@ export default function Landing() {
               <div className="w-6 h-6 bg-copper rounded flex items-center justify-center">
                 <i className="fas fa-building text-white text-xs"></i>
               </div>
-              <span className="text-copper font-semibold">InvestFlow</span>
+              <span className="text-copper font-semibold">Haxum</span>
               <span className="text-gray-400">© 2024</span>
             </div>
             <div className="flex items-center space-x-6 text-sm text-gray-400">

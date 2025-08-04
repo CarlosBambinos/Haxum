@@ -151,6 +151,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         projectId: req.params.id,
         stepNumber: parseInt(req.params.stepNumber),
         ...req.body,
+        completedAt: req.body.completedAt ? new Date(req.body.completedAt) : undefined,
       });
       
       const step = await storage.upsertProjectStep(stepData);
@@ -211,10 +212,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "No file uploaded" });
       }
       
+      // Generate structured filename: stepNumber_category_originalFileName
+      const stepNumber = req.body.stepNumber ? parseInt(req.body.stepNumber) : 0;
+      const category = req.body.documentCategory || "general";
+      const extension = req.file.originalname.split('.').pop();
+      const structuredFileName = `${stepNumber}_${category}_${req.file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+      
       const document = await storage.createDocument({
         projectId: req.params.id,
         stepNumber: req.body.stepNumber ? parseInt(req.body.stepNumber) : null,
-        fileName: req.file.originalname,
+        fileName: structuredFileName,
+        originalFileName: req.file.originalname,
+        documentCategory: category,
         fileType: req.file.mimetype,
         fileSize: req.file.size,
         filePath: req.file.path,

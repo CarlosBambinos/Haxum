@@ -68,6 +68,8 @@ export const documents = pgTable("documents", {
   projectId: uuid("project_id").notNull().references(() => projects.id),
   stepNumber: integer("step_number"),
   fileName: varchar("file_name").notNull(),
+  originalFileName: varchar("original_file_name").notNull(),
+  documentCategory: varchar("document_category").notNull(), // e.g., "revenus_mensuels", "charges_fixes"
   fileType: varchar("file_type").notNull(),
   fileSize: integer("file_size").notNull(),
   filePath: varchar("file_path").notNull(),

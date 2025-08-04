@@ -14,7 +14,7 @@ export default function Header() {
               <div className="w-8 h-8 bg-copper rounded-lg flex items-center justify-center">
                 <i className="fas fa-building text-white text-sm"></i>
               </div>
-              <span className="text-xl font-semibold text-white">InvestFlow</span>
+              <span className="text-xl font-semibold text-white">Haxum</span>
             </div>
             <nav className="hidden md:flex space-x-6">
               <a href="/" className="text-copper hover:text-light-copper transition-colors">Dashboard</a>

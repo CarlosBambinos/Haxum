@@ -135,13 +135,11 @@ export class DatabaseStorage implements IStorage {
 
   // Document operations
   async getProjectDocuments(projectId: string, stepNumber?: number): Promise<Document[]> {
-    let query = db.select().from(documents).where(eq(documents.projectId, projectId));
-    
     if (stepNumber !== undefined) {
-      query = query.where(eq(documents.stepNumber, stepNumber));
+      return db.select().from(documents).where(and(eq(documents.projectId, projectId), eq(documents.stepNumber, stepNumber)));
     }
     
-    return query;
+    return db.select().from(documents).where(eq(documents.projectId, projectId));
   }
 
   async createDocument(document: InsertDocument): Promise<Document> {
