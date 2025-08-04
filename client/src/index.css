@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 10%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 10%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 10%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(28, 59%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(0, 0%, 10%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(0, 0%, 10%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(28, 59%, 45%);
+  --radius: 0.5rem;
+  
+  /* Custom InvestFlow colors */
+  --primary-black: hsl(0, 0%, 0%);
+  --dark-grey: hsl(0, 0%, 10%);
+  --medium-grey: hsl(0, 0%, 18%);
+  --copper: hsl(28, 59%, 45%);
+  --light-copper: hsl(28, 65%, 52%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(45, 93%, 47%);
+  --error: hsl(0, 84%, 60%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 18%);
+  --muted-foreground: hsl(0, 0%, 63%);
+  --popover: hsl(0, 0%, 10%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 18%);
+  --input: hsl(0, 0%, 18%);
+  --primary: hsl(28, 59%, 45%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 18%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(0, 0%, 18%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(28, 59%, 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-primary-black text-white;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-copper {
+    animation: pulseCopperflow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@keyframes pulseCopperflow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Custom styling for copper theme */
+.bg-copper {
+  background-color: hsl(28, 59%, 45%);
+}
+
+.bg-light-copper {
+  background-color: hsl(28, 65%, 52%);
+}
+
+.text-copper {
+  color: hsl(28, 59%, 45%);
+}
+
+.text-light-copper {
+  color: hsl(28, 65%, 52%);
+}
+
+.border-copper {
+  border-color: hsl(28, 59%, 45%);
+}
+
+.border-copper\/30 {
+  border-color: hsl(28, 59%, 45%, 0.3);
+}
+
+.border-copper\/50 {
+  border-color: hsl(28, 59%, 45%, 0.5);
+}
+
+.bg-primary-black {
+  background-color: hsl(0, 0%, 0%);
+}
+
+.bg-dark-grey {
+  background-color: hsl(0, 0%, 10%);
+}
+
+.bg-medium-grey {
+  background-color: hsl(0, 0%, 18%);
+}
+
+.bg-medium-grey\/50 {
+  background-color: hsl(0, 0%, 18%, 0.5);
+}
+
+.bg-success {
+  background-color: hsl(142, 76%, 36%);
+}
+
+.bg-warning {
+  background-color: hsl(45, 93%, 47%);
+}
+
+.text-success {
+  color: hsl(142, 76%, 36%);
+}
+
+.text-warning {
+  color: hsl(45, 93%, 47%);
+}
+
+.border-success\/30 {
+  border-color: hsl(142, 76%, 36%, 0.3);
+}
+
+.border-warning {
+  border-color: hsl(45, 93%, 47%);
+}
+
+.shadow-copper\/10 {
+  box-shadow: 0 4px 6px -1px hsl(28, 59%, 45%, 0.1), 0 2px 4px -1px hsl(28, 59%, 45%, 0.06);
+}
+
+.shadow-copper\/20 {
+  box-shadow: 0 4px 6px -1px hsl(28, 59%, 45%, 0.2), 0 2px 4px -1px hsl(28, 59%, 45%, 0.1);
+}
+
+.shadow-success\/10 {
+  box-shadow: 0 4px 6px -1px hsl(142, 76%, 36%, 0.1), 0 2px 4px -1px hsl(142, 76%, 36%, 0.06);
+}
+
+/* Gradient backgrounds */
+.bg-gradient-copper {
+  background: linear-gradient(135deg, hsl(28, 59%, 45%) 0%, hsl(28, 65%, 52%) 100%);
+}
