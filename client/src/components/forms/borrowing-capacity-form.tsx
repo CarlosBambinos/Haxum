@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import DocumentSection from "./document-section";
+import InfoTooltip from "@/components/ui/info-tooltip";
 
 interface BorrowingCapacityFormProps {
   data: any;
@@ -84,8 +85,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <Label htmlFor="monthlyIncome" className="text-gray-300">
+              <Label htmlFor="monthlyIncome" className="text-gray-300 flex items-center">
                 Salaire net mensuel (€)
+                <InfoTooltip content="Indiquez votre salaire net mensuel régulier. C'est la base du calcul de votre capacité d'emprunt. Les banques utilisent ce montant pour déterminer combien vous pouvez emprunter." />
               </Label>
               <Input
                 id="monthlyIncome"
@@ -97,8 +99,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
               />
             </div>
             <div>
-              <Label htmlFor="otherIncome" className="text-gray-300">
+              <Label htmlFor="otherIncome" className="text-gray-300 flex items-center">
                 Autres revenus (locatifs, primes, etc.) (€)
+                <InfoTooltip content="Incluez tous vos revenus réguliers complémentaires : revenus locatifs, primes récurrentes, pensions alimentaires reçues. Ces revenus augmentent votre capacité d'emprunt." />
               </Label>
               <Input
                 id="otherIncome"
@@ -122,8 +125,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <Label htmlFor="monthlyExpenses" className="text-gray-300">
+              <Label htmlFor="monthlyExpenses" className="text-gray-300 flex items-center">
                 Charges fixes (loyer, assurances, etc.) (€)
+                <InfoTooltip content="Listez toutes vos charges mensuelles fixes : loyer actuel, assurances, factures récurrentes, frais de garde d'enfants. Ces charges réduisent votre capacité d'emprunt." />
               </Label>
               <Input
                 id="monthlyExpenses"
@@ -135,8 +139,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
               />
             </div>
             <div>
-              <Label htmlFor="currentLoans" className="text-gray-300">
+              <Label htmlFor="currentLoans" className="text-gray-300 flex items-center">
                 Crédits en cours (€)
+                <InfoTooltip content="Mensualités de tous vos crédits actuels : prêt auto, crédit consommation, autre prêt immobilier. Ces charges limitent votre nouvelle capacité d'emprunt." />
               </Label>
               <Input
                 id="currentLoans"
@@ -161,8 +166,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <Label htmlFor="personalContribution" className="text-gray-300">
+            <Label htmlFor="personalContribution" className="text-gray-300 flex items-center">
               Apport personnel (€)
+              <InfoTooltip content="Montant de vos fonds propres disponibles pour l'achat. Un apport de 10-20% minimum est généralement requis. Plus l'apport est important, plus les conditions d'emprunt sont favorables." />
             </Label>
             <Input
               id="personalContribution"
@@ -174,8 +180,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
             />
           </div>
           <div>
-            <Label htmlFor="loanDuration" className="text-gray-300">
+            <Label htmlFor="loanDuration" className="text-gray-300 flex items-center">
               Durée du prêt (années)
+              <InfoTooltip content="Durée de remboursement souhaitée. Plus la durée est longue, plus la mensualité est faible mais plus le coût total du crédit est élevé. Durée standard : 15 à 25 ans." />
             </Label>
             <Input
               id="loanDuration"
@@ -187,8 +194,9 @@ export default function BorrowingCapacityForm({ data, onChange, projectId }: Bor
             />
           </div>
           <div>
-            <Label htmlFor="interestRate" className="text-gray-300">
+            <Label htmlFor="interestRate" className="text-gray-300 flex items-center">
               Taux d'intérêt estimé (%)
+              <InfoTooltip content="Taux d'intérêt actuel du marché pour votre profil. Consultez les taux en vigueur ou utilisez une estimation. Ce taux impacte directement votre capacité d'emprunt et le coût total." />
             </Label>
             <Input
               id="interestRate"

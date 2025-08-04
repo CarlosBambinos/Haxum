@@ -26,7 +26,6 @@ export default function DocumentSection({ projectId, stepNumber, documents }: Do
   // Fetch documents for this step
   const { data: uploadedDocuments = [] } = useQuery({
     queryKey: ["/api/projects", projectId, "documents"],
-    queryParams: { step: stepNumber },
     enabled: !!projectId,
     retry: false,
   });
@@ -133,6 +132,7 @@ export default function DocumentSection({ projectId, stepNumber, documents }: Do
   };
 
   const getDocumentsForCategory = (category: string): Document[] => {
+    if (!Array.isArray(uploadedDocuments)) return [];
     return uploadedDocuments.filter((doc: Document) => doc.documentCategory === category);
   };
 

@@ -185,11 +185,11 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-300">Progression de l'étape</span>
               <span className="text-sm font-medium text-copper">
-                {step?.status === "completed" ? "100%" : `${calculateProgress(stepNumber, formData)}%`}
+                {step?.status === "completed" ? "100%" : "En cours..."}
               </span>
             </div>
             <Progress 
-              value={step?.status === "completed" ? 100 : calculateProgress(stepNumber, formData)} 
+              value={step?.status === "completed" ? 100 : 50} 
               className="h-2" 
             />
           </div>
