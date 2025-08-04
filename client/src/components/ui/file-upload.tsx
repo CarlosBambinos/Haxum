@@ -34,10 +34,11 @@ export default function FileUpload({
 
   const { getRootProps, getInputProps, isDragActive, fileRejections } = useDropzone({
     onDrop,
-    accept: accept.split(",").reduce((acc, ext) => {
-      acc[ext.trim()] = [];
-      return acc;
-    }, {} as Record<string, string[]>),
+    accept: {
+      'application/pdf': ['.pdf'],
+      'image/jpeg': ['.jpg', '.jpeg'],
+      'image/png': ['.png']
+    },
     maxSize,
     multiple,
     disabled,

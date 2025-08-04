@@ -66,6 +66,44 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
     });
   };
 
+  const calculateProgress = (stepNumber: number, data: any) => {
+    let totalFields = 0;
+    let filledFields = 0;
+    
+    switch (stepNumber) {
+      case 1:
+        // Borrowing capacity: 6 fields + 3 document types
+        totalFields = 9;
+        if (data.monthlyIncome) filledFields++;
+        if (data.otherIncome) filledFields++;
+        if (data.monthlyExpenses) filledFields++;
+        if (data.currentLoans) filledFields++;
+        if (data.personalContribution) filledFields++;
+        if (data.loanDuration) filledFields++;
+        // TODO: Add document count when available
+        break;
+      case 2:
+        // Project definition: 5 fields
+        totalFields = 5;
+        if (data.propertyType) filledFields++;
+        if (data.propertyPrice) filledFields++;
+        if (data.location) filledFields++;
+        if (data.surface) filledFields++;
+        if (data.description) filledFields++;
+        break;
+      case 3:
+        // Bank preapproval: variable based on banks
+        totalFields = 1; // At least one bank
+        if (data.banks && data.banks.length > 0) filledFields = 1;
+        break;
+      default:
+        totalFields = 1;
+        filledFields = 0;
+    }
+    
+    return totalFields > 0 ? Math.round((filledFields / totalFields) * 100) : 0;
+  };
+
   const handleComplete = () => {
     updateStepMutation.mutate({
       data: formData,
@@ -81,7 +119,7 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
           <BorrowingCapacityForm
             data={formData}
             onChange={setFormData}
-            projectId={projectId}
+            projectId={project.id}
           />
         );
       case 2:
@@ -147,11 +185,11 @@ export default function StepDetail({ project, step, stepDefinition, stepNumber }
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-300">Progression de l'étape</span>
               <span className="text-sm font-medium text-copper">
-                {step?.status === "completed" ? "100%" : "En cours..."}
+                {step?.status === "completed" ? "100%" : `${calculateProgress(stepNumber, formData)}%`}
               </span>
             </div>
             <Progress 
-              value={step?.status === "completed" ? 100 : 50} 
+              value={step?.status === "completed" ? 100 : calculateProgress(stepNumber, formData)} 
               className="h-2" 
             />
           </div>

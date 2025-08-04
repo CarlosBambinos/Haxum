@@ -272,6 +272,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const bankData = insertBankSchema.parse({
         ...req.body,
         projectId: req.params.id,
+        contactDate: req.body.contactDate ? new Date(req.body.contactDate) : undefined,
       });
       
       const bank = await storage.createBank(bankData);
